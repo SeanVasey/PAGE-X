@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added (v1.1 — Pagination & Design)
+
+- **Smart Breaks** — page cuts snap to the nearest whitespace row (per-row ink-density analysis of the source) so text lines are never sliced in half; toggleable, on by default
+- **Live cut preview** — dashed extraction lines with `CUT n` chips overlay the uploaded image, updating live as page size, margins, overlap, and smart breaks change
+- Keyboard accessibility: option cards, toggle switches, and the upload zone are focusable and operable via Enter/Space; toggles expose `role="switch"` + `aria-checked`; `Escape` closes the menu; visible `:focus-visible` outlines
+- VASEY/AI design features: slash-motif section labels, gradient wordmark, HUD corner brackets on the upload zone, live status readout strip, blueprint grid backdrop
+
+### Changed (v1.1)
+
+- Unified slice geometry into a single `computeSlices()` engine consumed by the processor, the page-count estimate, and the preview overlay — the estimate now always matches the real output
+- PDF re-pagination: mixed page sizes are normalized to a common width when stitching, total stitch height is capped inside browser canvas limits, and the stitched canvas feeds the pipeline directly (no PNG data-URL round trip)
+- App version bumped to v1.1; service worker cache key rotated (`pagex-v5`)
+
+### Fixed (v1.1)
+
+- Page-count estimate previously used different overlap math than processing and could disagree with the generated document
+- Uploaded file names are now HTML-escaped before rendering in the preview card
+- Page-number footer no longer renders off-canvas when Safe Margins is disabled
+
 ### Changed
 
 - `CLAUDE.md` — Rewritten with expanded security standards (auth, input validation, supply chain, production hardening), CI/CD deployment specs (Vercel + GitHub Pages), project structure template, and README spec
