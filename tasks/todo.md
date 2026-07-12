@@ -1,5 +1,17 @@
 # Task Plan
 
+## Session 5: Pagination Engine + VASEY/AI Design Pass
+
+- [x] Smart Breaks: ink-profile whitespace detection, cuts snap to quiet rows (toggle, default on)
+- [x] Unified `computeSlices()` engine — processor, estimator, and preview share one geometry source
+- [x] Live cut-line overlay on the file preview (dashed lines + CUT chips, object-fit aware)
+- [x] PDF stitch hardening: width normalization, canvas height cap, no data-URL round trip
+- [x] Escape uploaded file names before innerHTML (XSS)
+- [x] Keyboard accessibility: focusable cards/switches/upload zone, ARIA switch semantics, Escape closes menu
+- [x] VASEY/AI design features: slash section labels, gradient wordmark, HUD corner brackets, status strip, grid backdrop
+- [x] Bump app to v1.1, rotate SW cache, update README + CHANGELOG
+- [x] Verify: Playwright e2e (image→PDF/DOCX, PDF round-trip, smart-cut quality, keyboard, zero console errors)
+
 ## Session 4: Update Documentation Standards
 
 - [x] Replace `CLAUDE.md` with expanded standards (security, CI/CD, deployment, README spec)

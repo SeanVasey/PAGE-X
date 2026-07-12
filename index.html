@@ -96,7 +96,9 @@ position: fixed;
 inset: 0;
 background:
 radial-gradient(ellipse 60% 40% at 50% -5%, rgba(0, 200, 240, 0.04) 0%, transparent 70%),
-radial-gradient(ellipse 50% 30% at 50% 105%, rgba(0, 200, 240, 0.03) 0%, transparent 60%);
+radial-gradient(ellipse 50% 30% at 50% 105%, rgba(0, 200, 240, 0.03) 0%, transparent 60%),
+repeating-linear-gradient(90deg, transparent 0px, transparent 47px, rgba(0, 200, 240, 0.015) 47px, rgba(0, 200, 240, 0.015) 48px),
+repeating-linear-gradient(0deg, transparent 0px, transparent 47px, rgba(0, 200, 240, 0.012) 47px, rgba(0, 200, 240, 0.012) 48px);
 pointer-events: none;
 z-index: 0;
 }
@@ -257,9 +259,16 @@ letter-spacing: 0.04em;
 display: flex;
 align-items: baseline;
 }
+.app-title .word {
+background: linear-gradient(180deg, #f4f8fc 0%, #b9c6d4 100%);
+-webkit-background-clip: text;
+background-clip: text;
+-webkit-text-fill-color: transparent;
+}
 .app-title .dot {
 color: var(--accent-bright);
 margin: 0 1px;
+text-shadow: 0 0 16px var(--accent-glow-strong);
 }
 .version-pill {
 display: inline-flex;
@@ -284,8 +293,32 @@ color: var(--text-secondary);
 margin-top: 10px;
 }
 
+/* Status Readout Strip */
+.status-strip {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+margin-top: 14px;
+font-family: 'Space Mono', monospace;
+font-size: 10px;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(--text-muted);
+}
+.status-dot {
+width: 6px;
+height: 6px;
+border-radius: 50%;
+background: var(--success);
+box-shadow: 0 0 8px rgba(0, 229, 160, 0.6);
+animation: pulse 2.4s ease-in-out infinite;
+flex-shrink: 0;
+}
+
 /* ═══ Upload Zone ═══ */
 .upload-zone {
+position: relative;
 margin-top: 32px;
 border: 1.5px dashed var(--accent-deep);
 border-radius: 16px;
@@ -296,6 +329,25 @@ transition: all 0.3s ease;
 background: transparent;
 animation: fadeInUp 0.8s ease-out 0.2s both;
 }
+/* HUD corner brackets */
+.upload-zone::before {
+content: '';
+position: absolute;
+inset: 7px;
+pointer-events: none;
+background:
+linear-gradient(var(--accent-dim), var(--accent-dim)) left 0 top 0 / 14px 2px no-repeat,
+linear-gradient(var(--accent-dim), var(--accent-dim)) left 0 top 0 / 2px 14px no-repeat,
+linear-gradient(var(--accent-dim), var(--accent-dim)) right 0 top 0 / 14px 2px no-repeat,
+linear-gradient(var(--accent-dim), var(--accent-dim)) right 0 top 0 / 2px 14px no-repeat,
+linear-gradient(var(--accent-dim), var(--accent-dim)) left 0 bottom 0 / 14px 2px no-repeat,
+linear-gradient(var(--accent-dim), var(--accent-dim)) left 0 bottom 0 / 2px 14px no-repeat,
+linear-gradient(var(--accent-dim), var(--accent-dim)) right 0 bottom 0 / 14px 2px no-repeat,
+linear-gradient(var(--accent-dim), var(--accent-dim)) right 0 bottom 0 / 2px 14px no-repeat;
+opacity: 0.45;
+transition: opacity 0.3s ease;
+}
+.upload-zone:hover::before, .upload-zone.dragover::before { opacity: 1; }
 .upload-zone:hover, .upload-zone.dragover {
 border-color: var(--accent-primary);
 background: rgba(0, 200, 240, 0.03);
@@ -403,6 +455,34 @@ object-fit: contain;
 background: var(--bg-surface);
 display: block;
 }
+
+/* Cut-line extraction preview */
+.preview-wrap {
+position: relative;
+overflow: hidden;
+}
+.cut-line {
+position: absolute;
+left: 0;
+right: 0;
+height: 0;
+border-top: 1px dashed rgba(0, 229, 255, 0.55);
+pointer-events: none;
+}
+.cut-chip {
+position: absolute;
+right: 6px;
+top: -8px;
+font-family: 'Space Mono', monospace;
+font-size: 9px;
+line-height: 1;
+color: var(--accent-bright);
+background: rgba(10, 14, 20, 0.85);
+border: 1px solid var(--border-glow);
+border-radius: 4px;
+padding: 2px 5px;
+white-space: nowrap;
+}
 .file-meta-bar {
 display: flex;
 justify-content: space-between;
@@ -436,6 +516,13 @@ font-size: 18px;
 letter-spacing: 0.1em;
 color: var(--text-secondary);
 margin-bottom: 12px;
+}
+/* VASEY/AI slash motif */
+.section-label::before {
+content: '/';
+color: var(--accent-primary);
+margin-right: 8px;
+text-shadow: 0 0 12px var(--accent-glow-strong);
 }
 
 /* Option Cards Grid */
@@ -834,6 +921,16 @@ to { opacity: 1; transform: translateY(0); }
 @keyframes spin {
 to { transform: rotate(360deg); }
 }
+@keyframes pulse {
+0%, 100% { opacity: 1; }
+50% { opacity: 0.35; }
+}
+
+/* ═══ Keyboard Focus ═══ */
+:focus-visible {
+outline: 2px solid var(--accent-primary);
+outline-offset: 2px;
+}
 
 /* ═══ Scrollbar ═══ */
 ::-webkit-scrollbar { width: 4px; }
@@ -880,7 +977,7 @@ border-radius: 2px;
         <path d="M 20.0,63.2 L 189.0,356.4 L 235.1,282.3 L 380.0,281.7 L 242.4,43.6 L 169.4,167.1 L 195.8,211.0 L 242.4,133.4 L 301.9,235.7 L 265.4,236.2 L 237.9,189.6 L 191.3,267.7 L 98.1,108.7 L 166.0,108.2 L 192.4,63.2 Z" fill="currentColor" color="var(--text-muted)" stroke="none"/>
       </svg>
     </div>
-    VASEY/AI · PAGE•X v1.0<br>
+    VASEY/AI · PAGE•X v1.1<br>
     © 2026 VASEY Multimedia
   </div>
 </div>
@@ -900,15 +997,19 @@ border-radius: 2px;
       </svg>
 
       <div class="app-title">
-        PAGE<span class="dot">•</span>X
+        <span class="word">PAGE</span><span class="dot">•</span><span class="word">X</span>
       </div>
-      <span class="version-pill">v1.0</span>
+      <span class="version-pill">v1.1</span>
     </div>
     <div class="tagline">Extract. Paginate. Print.</div>
+    <div class="status-strip" role="status">
+      <span class="status-dot" aria-hidden="true"></span>
+      CLIENT-SIDE&nbsp;·&nbsp;ZERO UPLOAD&nbsp;·&nbsp;OFFLINE-READY
+    </div>
   </header>
 
   <!-- Upload Zone -->
-  <div class="upload-zone" id="uploadZone">
+  <div class="upload-zone" id="uploadZone" role="button" tabindex="0" aria-label="Upload a file">
     <div id="uploadContent">
       <svg class="upload-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="2" y="2" width="52" height="52" rx="12" stroke="#00c8f0" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.4"/>
@@ -933,7 +1034,7 @@ border-radius: 2px;
   <div class="settings-section" id="settingsFormat">
     <div class="section-label">OUTPUT FORMAT</div>
     <div class="option-grid">
-      <div class="option-card selected" data-format="pdf" onclick="selectFormat('pdf')">
+      <div class="option-card selected" data-format="pdf" onclick="selectFormat('pdf')" role="button" tabindex="0" aria-label="Output format PDF">
         <svg class="option-card-icon" viewBox="0 0 32 32" fill="none">
           <rect x="4" y="2" width="24" height="28" rx="3" stroke="#00c8f0" stroke-width="1.5"/>
           <text x="16" y="20" text-anchor="middle" font-family="Space Mono,monospace" font-size="8" font-weight="700" fill="#00c8f0">PDF</text>
@@ -941,7 +1042,7 @@ border-radius: 2px;
         <div class="option-card-label">PDF</div>
         <div class="option-card-desc">Print-ready document</div>
       </div>
-      <div class="option-card" data-format="docx" onclick="selectFormat('docx')">
+      <div class="option-card" data-format="docx" onclick="selectFormat('docx')" role="button" tabindex="0" aria-label="Output format DOCX">
         <svg class="option-card-icon" viewBox="0 0 32 32" fill="none">
           <rect x="4" y="2" width="24" height="28" rx="3" stroke="#00c8f0" stroke-width="1.5"/>
           <text x="16" y="20" text-anchor="middle" font-family="Space Mono,monospace" font-size="7" font-weight="700" fill="#00c8f0">DOCX</text>
@@ -956,7 +1057,7 @@ border-radius: 2px;
   <div class="settings-section" id="settingsSize">
     <div class="section-label">PAGE SIZE</div>
     <div class="option-grid">
-      <div class="option-card selected" data-size="letter" onclick="selectPageSize('letter')">
+      <div class="option-card selected" data-size="letter" onclick="selectPageSize('letter')" role="button" tabindex="0" aria-label="Page size US Letter">
         <svg class="option-card-icon" viewBox="0 0 32 32" fill="none">
           <rect x="6" y="3" width="20" height="26" rx="2" stroke="#00c8f0" stroke-width="1.2"/>
           <text x="16" y="19" text-anchor="middle" font-family="Space Mono,monospace" font-size="6" fill="#556677">8.5×11</text>
@@ -964,7 +1065,7 @@ border-radius: 2px;
         <div class="option-card-label">US Letter</div>
         <div class="option-card-desc">8.5 × 11 in</div>
       </div>
-      <div class="option-card" data-size="a4" onclick="selectPageSize('a4')">
+      <div class="option-card" data-size="a4" onclick="selectPageSize('a4')" role="button" tabindex="0" aria-label="Page size A4">
         <svg class="option-card-icon" viewBox="0 0 32 32" fill="none">
           <rect x="6" y="2" width="20" height="28" rx="2" stroke="#00c8f0" stroke-width="1.2"/>
           <text x="16" y="19" text-anchor="middle" font-family="Space Mono,monospace" font-size="6" fill="#556677">A4</text>
@@ -984,7 +1085,7 @@ border-radius: 2px;
         <div class="toggle-label">Safe Margins</div>
         <div class="toggle-desc">0.5 in / 12.7 mm print-safe margins</div>
       </div>
-      <div class="toggle-switch on" id="toggleMargins" onclick="toggleSwitch(this)">
+      <div class="toggle-switch on" id="toggleMargins" onclick="toggleSwitch(this)" role="switch" tabindex="0" aria-checked="true" aria-label="Safe margins">
         <div class="toggle-knob"></div>
       </div>
     </div>
@@ -994,7 +1095,17 @@ border-radius: 2px;
         <div class="toggle-label">Page Numbers</div>
         <div class="toggle-desc">Add page X of Y to footer</div>
       </div>
-      <div class="toggle-switch on" id="togglePageNumbers" onclick="toggleSwitch(this)">
+      <div class="toggle-switch on" id="togglePageNumbers" onclick="toggleSwitch(this)" role="switch" tabindex="0" aria-checked="true" aria-label="Page numbers">
+        <div class="toggle-knob"></div>
+      </div>
+    </div>
+
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <div class="toggle-label">Smart Breaks</div>
+        <div class="toggle-desc">Snap cuts to whitespace — never slice a line of text</div>
+      </div>
+      <div class="toggle-switch on" id="toggleSmart" onclick="toggleSwitch(this)" role="switch" tabindex="0" aria-checked="true" aria-label="Smart breaks">
         <div class="toggle-knob"></div>
       </div>
     </div>
@@ -1066,7 +1177,7 @@ border-radius: 2px;
     </div>
 
     <div class="footer-suite-tag">A VASEY/AI Production</div>
-    <div class="footer-app-tag">PAGE•X v1.0 · Page Extraction</div>
+    <div class="footer-app-tag">PAGE•X v1.1 · Page Extraction</div>
     <div class="footer-copyright">
       © 2026 <a href="https://vaseymultimedia.com" target="_blank" rel="noopener">VASEY Multimedia</a>. All rights reserved.<br>
       Designed &amp; engineered by <a href="https://vasey.ai" target="_blank" rel="noopener">VASEY/AI</a>
@@ -1096,7 +1207,7 @@ border-radius: 2px;
 <script>
 // ═══════════════════════════════════════════
 // PAGE•X — Core Application Logic
-// VASEY/AI · v1.0 · 2026
+// VASEY/AI · v1.1 · 2026
 // ═══════════════════════════════════════════
 
 // === State ===
@@ -1105,10 +1216,12 @@ const state = {
   fileType: null,        // 'image' | 'pdf' | 'docx'
   imageEl: null,         // loaded HTMLImageElement for image inputs
   pdfDoc: null,          // pdf.js document for PDF inputs
+  inkProfile: null,      // per-row ink density of the loaded source
   format: 'pdf',         // output: 'pdf' | 'docx'
   pageSize: 'letter',    // 'letter' | 'a4'
   margins: true,
   pageNumbers: true,
+  smartBreaks: true,     // snap page cuts to whitespace rows
   overlap: 24,
   resultBlob: null,
   resultFilename: null
@@ -1124,6 +1237,14 @@ const PAGE_SIZES = {
 const OUTPUT_DPI = 150; // render resolution for canvas → PDF
 const PTS_PER_INCH = 72;
 const MARGIN_PTS = 36; // 0.5 inch = 36pts
+
+// === Pagination Tuning ===
+const SMART_SEARCH_RATIO = 0.18;   // how far above a cut to hunt for whitespace (fraction of page height)
+const QUIET_ROW_THRESHOLD = 0.004; // ≤0.4% of row pixels differ from background → row is "quiet"
+const PROFILE_MAX_W = 160;         // ink profile downsample width
+const PROFILE_MAX_H = 12000;       // ink profile downsample height cap
+const MAX_STITCH_H = 16000;        // canvas safety cap when stitching PDF pages
+const MAX_CUT_LINES = 60;          // most cut lines to draw on the preview
 
 // === Service Worker Registration ===
 if ('serviceWorker' in navigator) {
@@ -1165,7 +1286,20 @@ menuOverlay.addEventListener('click', toggleMenu);
 document.getElementById('menuReset').addEventListener('click', () => { toggleMenu(); resetApp(); });
 document.getElementById('menuAbout').addEventListener('click', () => {
   toggleMenu();
-  showToast('PAGE•X v1.0 — Page Extraction by VASEY/AI');
+  showToast('PAGE•X v1.1 — Page Extraction by VASEY/AI');
+});
+
+// === Keyboard Support ===
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && menuPanel.classList.contains('open')) {
+    toggleMenu();
+    return;
+  }
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const el = e.target.closest && e.target.closest('[role="button"], [role="switch"]');
+  if (!el || el.tagName === 'BUTTON') return;
+  e.preventDefault();
+  el.click();
 });
 
 // === Format / Page Size Selection ===
@@ -1189,8 +1323,10 @@ function selectPageSize(size) {
 // === Toggles ===
 function toggleSwitch(el) {
   const on = el.classList.toggle('on');
+  el.setAttribute('aria-checked', on ? 'true' : 'false');
   if (el.id === 'toggleMargins') state.margins = on;
   if (el.id === 'togglePageNumbers') state.pageNumbers = on;
+  if (el.id === 'toggleSmart') state.smartBreaks = on;
   haptic();
   updateEstimate();
 }
@@ -1249,6 +1385,7 @@ async function handleFile(file) {
   state.fileType = fileType;
   state.imageEl = null;
   state.pdfDoc = null;
+  state.inkProfile = null;
 
   haptic([10, 50, 10]);
 
@@ -1264,6 +1401,7 @@ async function handleFile(file) {
   try {
     if (fileType === 'image') {
       state.imageEl = await loadImage(file);
+      state.inkProfile = buildInkProfile(state.imageEl);
       updateFileMetaDimensions(state.imageEl.naturalWidth, state.imageEl.naturalHeight);
       setPreviewImage(state.imageEl.src);
     } else if (fileType === 'pdf') {
@@ -1289,18 +1427,26 @@ function loadImage(file) {
   });
 }
 
+function escapeHTML(s) {
+  const div = document.createElement('div');
+  div.textContent = s;
+  return div.innerHTML;
+}
+
 function buildPreviewHTML(file, fileType) {
-  const extBadge = file.name.split('.').pop().toUpperCase();
+  const extBadge = escapeHTML(file.name.split('.').pop().toUpperCase());
   const size = formatBytes(file.size);
   return '<div class="file-preview">' +
     '<div class="file-preview-header">' +
       '<span class="file-type-badge">' + extBadge + '</span>' +
-      '<span class="file-name">' + file.name + '</span>' +
+      '<span class="file-name">' + escapeHTML(file.name) + '</span>' +
       '<button class="file-remove-btn" onclick="event.stopPropagation(); removeFile()" aria-label="Remove file">' +
         '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" y1="4" x2="12" y2="12"/><line x1="12" y1="4" x2="4" y2="12"/></svg>' +
       '</button>' +
     '</div>' +
-    (fileType === 'image' ? '<img class="file-preview-image" id="previewImg" alt="Preview">' : '') +
+    (fileType === 'image'
+      ? '<div class="preview-wrap"><img class="file-preview-image" id="previewImg" alt="Preview"><div id="cutOverlay" aria-hidden="true"></div></div>'
+      : '') +
     '<div class="file-meta-bar" id="fileMeta">' +
       '<span class="file-meta-item">' + size + '</span>' +
       '<span class="file-meta-item" id="metaDims">analyzing...</span>' +
@@ -1326,8 +1472,9 @@ function updateEstimate() {
   const el = document.getElementById('metaPages');
   if (!el) return;
   if (state.fileType === 'image' && state.imageEl) {
-    const pages = estimateImagePages();
-    el.textContent = '~' + pages + ' page' + (pages !== 1 ? 's' : '');
+    const layout = computeSlices(state.imageEl);
+    el.textContent = layout ? layout.slices.length + ' page' + (layout.slices.length !== 1 ? 's' : '') : 'overlap too large';
+    renderCutOverlay(layout);
   } else if (state.fileType === 'pdf' && state.pdfDoc) {
     el.textContent = state.pdfDoc.numPages + ' source pages';
   } else {
@@ -1335,18 +1482,133 @@ function updateEstimate() {
   }
 }
 
-function estimateImagePages() {
-  if (!state.imageEl) return 0;
+// ═══ Slice Engine ═══
+// Downsample the source and measure per-row "ink" (fraction of pixels
+// that differ from the dominant background) so cuts can snap to whitespace.
+function buildInkProfile(source) {
+  const srcW = source.naturalWidth || source.width;
+  const srcH = source.naturalHeight || source.height;
+  const w = Math.max(1, Math.min(PROFILE_MAX_W, srcW));
+  const h = Math.max(1, Math.min(PROFILE_MAX_H, srcH));
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(source, 0, 0, w, h);
+
+  let data;
+  try {
+    data = ctx.getImageData(0, 0, w, h).data;
+  } catch (e) {
+    return null; // tainted canvas or OOM — smart breaks silently disabled
+  }
+
+  // Dominant background luminance via 32-bucket histogram
+  const hist = new Uint32Array(32);
+  for (let i = 0; i < data.length; i += 4) {
+    const lum = (data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114) | 0;
+    hist[lum >> 3]++;
+  }
+  let peak = 0;
+  for (let b = 1; b < 32; b++) if (hist[b] > hist[peak]) peak = b;
+  const bgLum = peak * 8 + 4;
+
+  const ink = new Float32Array(h);
+  for (let y = 0; y < h; y++) {
+    let marked = 0;
+    const rowStart = y * w * 4;
+    for (let x = 0; x < w; x++) {
+      const i = rowStart + x * 4;
+      const lum = data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+      if (Math.abs(lum - bgLum) > 32) marked++;
+    }
+    ink[y] = marked / w;
+  }
+  return { ink, scale: h / srcH };
+}
+
+// Nearest quiet row at or above targetY (not above minY), in source pixels.
+function findQuietCut(targetY, minY) {
+  const prof = state.inkProfile;
+  if (!prof) return targetY;
+  const t = Math.min(Math.floor(targetY * prof.scale), prof.ink.length - 1);
+  const m = Math.max(0, Math.ceil(minY * prof.scale));
+  let bestRow = t;
+  let bestInk = Infinity;
+  for (let r = t; r >= m; r--) {
+    const v = prof.ink[r];
+    if (v <= QUIET_ROW_THRESHOLD) return r / prof.scale; // closest whitespace wins
+    if (v < bestInk) { bestInk = v; bestRow = r; }
+  }
+  return bestRow / prof.scale; // no true whitespace — least-ink row
+}
+
+// Single source of truth for page geometry: the processor, the page-count
+// estimate, and the preview overlay all consume this.
+function computeSlices(source) {
+  const srcW = source.naturalWidth || source.width;
+  const srcH = source.naturalHeight || source.height;
   const pg = PAGE_SIZES[state.pageSize];
   const marginPts = state.margins ? MARGIN_PTS : 0;
-  const contentW = pg.w - marginPts * 2;
-  const contentH = pg.h - marginPts * 2;
-  const scale = contentW / state.imageEl.naturalWidth;
-  const scaledH = state.imageEl.naturalHeight * scale;
-  const overlapPts = state.overlap * scale;
-  const effectivePageH = contentH - overlapPts;
-  if (effectivePageH <= 0) return 999;
-  return Math.ceil(scaledH / effectivePageH);
+  const contentWPts = pg.w - marginPts * 2;
+  const contentHPts = pg.h - marginPts * 2;
+  const pxPerPt = srcW / contentWPts;
+  const pageHeightPx = contentHPts * pxPerPt;
+  const overlapPx = state.overlap;
+  if (pageHeightPx - overlapPx <= 0) return null;
+
+  const slices = [];
+  let y = 0;
+  while (y < srcH - 0.5) {
+    let end = Math.min(y + pageHeightPx, srcH);
+    if (state.smartBreaks && end < srcH) {
+      const minY = Math.max(y + pageHeightPx * (1 - SMART_SEARCH_RATIO), y + 1);
+      end = Math.max(findQuietCut(end, minY), y + 1);
+    }
+    slices.push({ y, h: end - y });
+    if (end >= srcH - 0.5 || slices.length >= 999) break;
+    y = Math.max(end - overlapPx, y + 1);
+  }
+
+  return { slices, pg, marginPts, contentWPts, contentHPts, pxPerPt, pageHeightPx, overlapPx, srcW, srcH };
+}
+
+// Dashed extraction lines over the preview image, one per page cut.
+function renderCutOverlay(layout) {
+  const overlay = document.getElementById('cutOverlay');
+  const img = document.getElementById('previewImg');
+  if (!overlay || !img) return;
+  overlay.innerHTML = '';
+  if (!layout || layout.slices.length < 2) return;
+
+  const place = () => {
+    overlay.innerHTML = '';
+    // object-fit: contain — map source rows into the displayed content box
+    const boxH = img.clientHeight;
+    if (!boxH) return;
+    const scale = Math.min(img.clientWidth / layout.srcW, boxH / layout.srcH);
+    const contentH = layout.srcH * scale;
+    const offsetY = (boxH - contentH) / 2;
+    const cuts = layout.slices.length - 1;
+    for (let i = 0; i < cuts && i < MAX_CUT_LINES; i++) {
+      const cutY = layout.slices[i].y + layout.slices[i].h;
+      const line = document.createElement('div');
+      line.className = 'cut-line';
+      line.style.top = (offsetY + (cutY / layout.srcH) * contentH) + 'px';
+      if (cuts <= 12) {
+        const chip = document.createElement('span');
+        chip.className = 'cut-chip';
+        chip.textContent = 'CUT ' + (i + 1);
+        line.appendChild(chip);
+      }
+      overlay.appendChild(line);
+    }
+  };
+
+  if (img.complete && img.clientHeight) place();
+  else img.addEventListener('load', place, { once: true });
 }
 
 function removeFile() {
@@ -1354,6 +1616,7 @@ function removeFile() {
   state.fileType = null;
   state.imageEl = null;
   state.pdfDoc = null;
+  state.inkProfile = null;
   document.getElementById('uploadContent').style.display = '';
   document.getElementById('filePreview').style.display = 'none';
   document.getElementById('filePreview').innerHTML = '';
@@ -1370,14 +1633,18 @@ function resetApp() {
   state.pageSize = 'letter';
   state.margins = true;
   state.pageNumbers = true;
+  state.smartBreaks = true;
   state.overlap = 24;
   state.resultBlob = null;
   state.resultFilename = null;
 
   selectFormat('pdf');
   selectPageSize('letter');
-  document.getElementById('toggleMargins').classList.add('on');
-  document.getElementById('togglePageNumbers').classList.add('on');
+  ['toggleMargins', 'togglePageNumbers', 'toggleSmart'].forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.add('on');
+    el.setAttribute('aria-checked', 'true');
+  });
   document.getElementById('overlapSlider').value = 24;
   document.getElementById('overlapValue').textContent = '24px';
   document.getElementById('resultSection').classList.remove('visible');
@@ -1429,61 +1696,44 @@ async function processFile() {
 }
 
 // ═══ IMAGE PAGINATION ═══
+function buildRenderDims(layout) {
+  const renderScale = OUTPUT_DPI / PTS_PER_INCH;
+  return {
+    ...layout,
+    renderScale,
+    canvasW: Math.round(layout.pg.w * renderScale),
+    canvasH: Math.round(layout.pg.h * renderScale),
+    marginRender: layout.marginPts * renderScale,
+    contentRenderW: layout.contentWPts * renderScale,
+    contentRenderH: layout.contentHPts * renderScale
+  };
+}
+
 async function processImage() {
-  showProcessing('EXTRACTING', 'Calculating page dimensions...', 5);
+  showProcessing('EXTRACTING', 'Analyzing content for page breaks...', 5);
   await sleep(200);
 
   const img = state.imageEl;
-  const pg = PAGE_SIZES[state.pageSize];
-  const marginPts = state.margins ? MARGIN_PTS : 0;
-  const contentWPts = pg.w - marginPts * 2;
-  const contentHPts = pg.h - marginPts * 2;
+  const layout = computeSlices(img);
 
-  // Scale factor: how many px of image per pt of content
-  const pxPerPt = img.naturalWidth / contentWPts;
-
-  // Content area in image pixels
-  const pageHeightPx = contentHPts * pxPerPt;
-  const overlapPx = state.overlap;
-  const effectivePagePx = pageHeightPx - overlapPx;
-
-  if (effectivePagePx <= 0) {
+  if (!layout) {
     hideProcessing();
     showToast('Overlap is too large for selected page size', true);
     return;
   }
 
-  const totalPages = Math.ceil(img.naturalHeight / effectivePagePx);
-
-  updateProcessing('Slicing into ' + totalPages + ' pages...', 15);
+  updateProcessing('Slicing into ' + layout.slices.length + ' pages...', 15);
   await sleep(100);
 
-  // Canvas rendering resolution
-  const renderScale = OUTPUT_DPI / PTS_PER_INCH;
-  const canvasW = Math.round(pg.w * renderScale);
-  const canvasH = Math.round(pg.h * renderScale);
-  const marginRender = marginPts * renderScale;
-  const contentRenderW = contentWPts * renderScale;
-  const contentRenderH = contentHPts * renderScale;
-
+  const dim = buildRenderDims(layout);
   if (state.format === 'pdf') {
-    await generateImagePDF(img, totalPages, {
-      pg, marginPts, contentWPts, contentHPts,
-      pxPerPt, pageHeightPx, overlapPx, effectivePagePx,
-      renderScale, canvasW, canvasH, marginRender,
-      contentRenderW, contentRenderH
-    });
+    await generateImagePDF(img, dim);
   } else {
-    await generateImageDOCX(img, totalPages, {
-      pg, marginPts, contentWPts, contentHPts,
-      pxPerPt, pageHeightPx, overlapPx, effectivePagePx,
-      renderScale, canvasW, canvasH, marginRender,
-      contentRenderW, contentRenderH
-    });
+    await generateImageDOCX(img, dim);
   }
 }
 
-async function generateImagePDF(img, totalPages, dim) {
+async function generateImagePDF(img, dim) {
   const { jsPDF } = window.jspdf;
   const orientation = dim.pg.w > dim.pg.h ? 'landscape' : 'portrait';
   const pdf = new jsPDF({
@@ -1492,6 +1742,8 @@ async function generateImagePDF(img, totalPages, dim) {
     format: [dim.pg.w, dim.pg.h]
   });
 
+  const totalPages = dim.slices.length;
+  const srcW = img.naturalWidth || img.width;
   const canvas = document.createElement('canvas');
   canvas.width = dim.canvasW;
   canvas.height = dim.canvasH;
@@ -1507,18 +1759,17 @@ async function generateImagePDF(img, totalPages, dim) {
     ctx.fillRect(0, 0, dim.canvasW, dim.canvasH);
 
     // Source slice from image
-    const srcY = i * dim.effectivePagePx;
-    const srcH = Math.min(dim.pageHeightPx, img.naturalHeight - srcY);
-    const destH = (srcH / dim.pxPerPt) * dim.renderScale;
+    const slice = dim.slices[i];
+    const destH = Math.min((slice.h / dim.pxPerPt) * dim.renderScale, dim.contentRenderH);
 
     ctx.drawImage(
       img,
-      0, srcY,                       // source x, y
-      img.naturalWidth, srcH,        // source w, h
-      dim.marginRender,              // dest x
-      dim.marginRender,              // dest y
-      dim.contentRenderW,            // dest w
-      Math.min(destH, dim.contentRenderH) // dest h
+      0, slice.y,             // source x, y
+      srcW, slice.h,          // source w, h
+      dim.marginRender,       // dest x
+      dim.marginRender,       // dest y
+      dim.contentRenderW,     // dest w
+      destH                   // dest h
     );
 
     // Page numbers
@@ -1527,7 +1778,7 @@ async function generateImagePDF(img, totalPages, dim) {
       ctx.font = (11 * dim.renderScale / (OUTPUT_DPI / 72)) + 'px "Reddit Sans", sans-serif';
       ctx.textAlign = 'center';
       const footerText = (i + 1) + ' / ' + totalPages;
-      ctx.fillText(footerText, dim.canvasW / 2, dim.canvasH - (dim.marginRender * 0.4));
+      ctx.fillText(footerText, dim.canvasW / 2, dim.canvasH - Math.max(dim.marginRender * 0.4, 20));
     }
 
     // Add page image to PDF
@@ -1548,9 +1799,11 @@ async function generateImagePDF(img, totalPages, dim) {
   showResult(totalPages);
 }
 
-async function generateImageDOCX(img, totalPages, dim) {
+async function generateImageDOCX(img, dim) {
   const { Document, Packer, Paragraph, ImageRun, Footer, TextRun, AlignmentType } = docx;
 
+  const totalPages = dim.slices.length;
+  const srcW = img.naturalWidth || img.width;
   const canvas = document.createElement('canvas');
   canvas.width = dim.canvasW;
   canvas.height = dim.canvasH;
@@ -1566,17 +1819,16 @@ async function generateImageDOCX(img, totalPages, dim) {
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, dim.canvasW, dim.canvasH);
 
-    const srcY = i * dim.effectivePagePx;
-    const srcH = Math.min(dim.pageHeightPx, img.naturalHeight - srcY);
-    const destH = (srcH / dim.pxPerPt) * dim.renderScale;
+    const slice = dim.slices[i];
+    const destH = Math.min((slice.h / dim.pxPerPt) * dim.renderScale, dim.contentRenderH);
 
     ctx.drawImage(
       img,
-      0, srcY,
-      img.naturalWidth, srcH,
+      0, slice.y,
+      srcW, slice.h,
       0, 0,
       dim.contentRenderW,
-      Math.min(destH, dim.contentRenderH)
+      destH
     );
 
     // Convert canvas to blob
@@ -1663,12 +1915,6 @@ async function processPDF() {
 
   const doc = state.pdfDoc;
   const numPages = doc.numPages;
-  const pg = PAGE_SIZES[state.pageSize];
-  const marginPts = state.margins ? MARGIN_PTS : 0;
-
-  const renderScale = OUTPUT_DPI / PTS_PER_INCH;
-  const canvasW = Math.round(pg.w * renderScale);
-  const canvasH = Math.round(pg.h * renderScale);
 
   const pageCanvases = [];
 
@@ -1686,68 +1932,50 @@ async function processPDF() {
     pageCanvases.push(canvas);
   }
 
-  // Stitch into one tall canvas
+  // Stitch into one tall canvas, normalizing every page to a common width
+  // so mixed page sizes stay aligned, and capping total height to stay
+  // inside browser canvas limits (Safari/iOS are strictest).
   updateProcessing('Compositing pages...', 50);
   await sleep(100);
 
-  const totalH = pageCanvases.reduce((sum, c) => sum + c.height, 0);
   const maxW = Math.max(...pageCanvases.map(c => c.width));
+  let totalH = pageCanvases.reduce((sum, c) => sum + c.height * (maxW / c.width), 0);
+  const fit = Math.min(1, MAX_STITCH_H / totalH);
+
   const stitched = document.createElement('canvas');
-  stitched.width = maxW;
-  stitched.height = totalH;
+  stitched.width = Math.max(1, Math.round(maxW * fit));
+  stitched.height = Math.max(1, Math.round(totalH * fit));
   const sCtx = stitched.getContext('2d');
   sCtx.fillStyle = '#ffffff';
-  sCtx.fillRect(0, 0, maxW, totalH);
+  sCtx.fillRect(0, 0, stitched.width, stitched.height);
 
   let yOff = 0;
   for (const pc of pageCanvases) {
-    sCtx.drawImage(pc, 0, yOff);
-    yOff += pc.height;
+    const drawH = pc.height * (maxW / pc.width) * fit;
+    sCtx.drawImage(pc, 0, yOff, stitched.width, drawH);
+    yOff += drawH;
   }
+  pageCanvases.length = 0; // release page bitmaps
 
-  // Create an Image from the stitched canvas
-  const dataURL = stitched.toDataURL('image/png');
-  const img = new Image();
-  await new Promise((res, rej) => {
-    img.onload = res;
-    img.onerror = rej;
-    img.src = dataURL;
-  });
-
-  state.imageEl = img;
-
-  // Now use image pipeline
+  // Re-paginate the stitched canvas directly through the image pipeline —
+  // no PNG data-URL round trip.
   updateProcessing('Re-paginating...', 60);
   await sleep(100);
 
-  const contentWPts = pg.w - marginPts * 2;
-  const contentHPts = pg.h - marginPts * 2;
-  const pxPerPt = img.naturalWidth / contentWPts;
-  const pageHeightPx = contentHPts * pxPerPt;
-  const overlapPx = state.overlap;
-  const effectivePagePx = pageHeightPx - overlapPx;
+  state.inkProfile = buildInkProfile(stitched);
+  const layout = computeSlices(stitched);
 
-  if (effectivePagePx <= 0) {
+  if (!layout) {
     hideProcessing();
     showToast('Overlap too large for selected page size', true);
     return;
   }
 
-  const newTotalPages = Math.ceil(img.naturalHeight / effectivePagePx);
-  const marginRender = marginPts * renderScale;
-
-  const dimObj = {
-    pg, marginPts, contentWPts, contentHPts,
-    pxPerPt, pageHeightPx, overlapPx, effectivePagePx,
-    renderScale, canvasW, canvasH, marginRender,
-    contentRenderW: contentWPts * renderScale,
-    contentRenderH: contentHPts * renderScale
-  };
-
+  const dim = buildRenderDims(layout);
   if (state.format === 'pdf') {
-    await generateImagePDF(img, newTotalPages, dimObj);
+    await generateImagePDF(stitched, dim);
   } else {
-    await generateImageDOCX(img, newTotalPages, dimObj);
+    await generateImageDOCX(stitched, dim);
   }
 }
 

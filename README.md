@@ -29,11 +29,14 @@
 
 - Upload long/scrolling screenshots, images (PNG, JPG, WEBP), or PDFs
 - Paginate into US Letter or A4 page format
+- **Smart Breaks** — cuts snap to whitespace rows so lines of text are never sliced in half
+- **Live cut preview** — dashed extraction lines show exactly where pages will break, updating as you change settings
 - Export as PDF or DOCX
 - Configurable safe margins, page numbers, and page overlap
 - Client-side only — no server uploads, files never leave your browser
 - PWA-enabled — installable, works offline after first load
-- Responsive, mobile-friendly dark UI with cyan-teal accent palette
+- Keyboard-accessible controls (option cards, switches, upload zone)
+- Responsive, mobile-friendly dark UI in the VASEY/AI design language
 
 ## Tech Stack
 
@@ -68,7 +71,7 @@ Then navigate to `http://localhost:8000` (if using a server).
 ## Usage
 
 1. **Upload** — Drop or tap to upload an image (PNG, JPG, WEBP), PDF, or DOCX
-2. **Configure** — Select output format (PDF/DOCX), page size (Letter/A4), margins, page numbers, and overlap
+2. **Configure** — Select output format (PDF/DOCX), page size (Letter/A4), margins, page numbers, smart breaks, and overlap; cut lines preview live on the uploaded image
 3. **Process** — Click "Extract & Paginate"
 4. **Download** — Save the paginated output
 
