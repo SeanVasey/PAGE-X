@@ -14,9 +14,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed (Branding — iOS App Icon)
 
+- Refreshed the master `pagex-icon-ios.svg` artwork and regenerated every derived asset from it — `icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable.png`, `apple-touch-icon.png`, `favicon-16x16.png`, `favicon-32x32.png`, and `favicon.ico` — so the favicon, PWA install, iOS Home Screen tile, and in-app header logo all reflect the updated mark
 - `icon.svg` regenerated as an optimized, transparent version of the new icon and reused for the in-app header logo (previously a bespoke inline SVG) so the brand mark is consistent everywhere
 - `manifest.json` — added a `maskable` icon entry
-- Service worker cache key rotated (`pagex-v6`); favicon and touch-icon added to the precache list
+- Service worker cache key rotated (`pagex-v7`) so returning users pick up the new icons; favicon and touch-icon remain in the precache list
 
 ### Added (v1.1 — Pagination & Design)
 
