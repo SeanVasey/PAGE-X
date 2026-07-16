@@ -14,9 +14,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed (Branding — iOS App Icon)
 
-- The favicon, PWA, iOS Home Screen tile, and in-app logo were rendered from only the embedded raster inside `pagex-icon-ios.svg`, which dropped the master's vector **cyan glow halo and border layers** — the Home Screen icon appeared as a plain dark squircle. All assets are now rasterized from the **full** composite SVG (via headless Chromium at 2×) so the glow and border are present everywhere
-- `apple-touch-icon.png` now seats the glowing tile on a matching gradient bleed inset to ~94%, so the iOS Home Screen squircle mask no longer clips the glow/border (verified against a simulated iOS superellipse mask)
-- Service worker cache key rotated (`pagex-v8`) so returning users pick up the corrected icons
+- **Home Screen bottom border was clipped.** The composited icon had been rasterized from a headless-browser render that shifted the artwork upward, so the bottom of the glowing border fell outside the tile and never appeared on the iOS Home Screen. The icon is now reconstructed deterministically (embedded mark + the master's exact vector glow, body gradient, and border layers) with verified top/bottom symmetry, and `apple-touch-icon.png` is inset to ~92% on a matching gradient bleed so the **complete border on all four sides** survives the iOS squircle mask (verified against a simulated iOS superellipse mask)
+- **In-app header logo is now border-free.** Added `icon-mark.svg` — the PAGE•X document-stack mark isolated onto full transparency (tile, glow, and border removed) — and the in-app header (`index.html`) uses it, so the app logo shows no frame while the favicon, PWA, and Home Screen icons keep the complete bordered tile
+- Earlier assets were rasterized from only the embedded raster inside `pagex-icon-ios.svg`, which dropped the master's vector cyan glow and border layers; all bordered assets are now rebuilt from the full composite
+- Service worker cache key rotated (`pagex-v9`) so returning users pick up the corrected icons
 
 ### Changed (Branding — iOS App Icon)
 
