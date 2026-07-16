@@ -96,8 +96,7 @@ PAGE-X/
 ├── manifest.json             # PWA manifest
 ├── sw.js                     # Service worker for offline support
 ├── vercel.json               # Vercel deployment configuration
-├── pagex-icon-ios.svg        # Master app icon (1024×, squircle + glow + border)
-├── icon.svg                  # Bordered app icon (SVG favicon)
+├── pagex-icon-ios.svg        # Master app icon — SVG favicon + PWA + iOS Home Screen source (1024×, full-bleed squircle + glow + border)
 ├── icon-mark.svg             # Border-free transparent mark (in-app header logo)
 ├── icon-192.png              # PWA icon 192×192
 ├── icon-512.png              # PWA icon 512×512

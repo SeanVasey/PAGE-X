@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed (Branding — Full-Bleed App Icon)
+
+- Updated master `pagex-icon-ios.svg` to a **full-bleed, opaque border plate** (edge-to-edge) so iOS applies its own squircle mask with no light/dark-mode bleed through the corners, replacing the earlier inset glow stroke
+- Regenerated every derived raster from the updated master so the favicon, PWA install, and iOS Home Screen tile all reflect the new full-bleed border: `apple-touch-icon.png` (180×180), `icon-192.png`, `icon-512.png`, `icon-maskable.png` (tile inset to the inner 80% Android safe zone on a `#0a0e14` bleed), `favicon-16x16.png`, `favicon-32x32.png`, and multi-resolution `favicon.ico` (16/32/48). Verified against a simulated iOS superellipse mask — the border survives on all four sides
+- The SVG favicon (`index.html`) and the manifest SVG icon entry now reference `pagex-icon-ios.svg` directly, making the vector favicon consistent with the bordered PNG tiles
+- Removed the redundant `icon.svg` — the transparent in-app header logo continues to use `icon-mark.svg`, and the bordered favicon/PWA/Home Screen icons now come from `pagex-icon-ios.svg`
+- Service worker cache key rotated (`pagex-v10`) so returning users pick up the refreshed icons
+
 ### Added (Branding — iOS App Icon)
 
 - New PAGE•X app icon (`pagex-icon-ios.svg`) — an iOS-style squircle with transparent rounded corners — is now the source of truth for the favicon, PWA, and iOS Home Screen icon
@@ -21,8 +29,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed (Branding — iOS App Icon)
 
-- Refreshed the master `pagex-icon-ios.svg` artwork and regenerated every derived asset from it — `icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable.png`, `apple-touch-icon.png`, `favicon-16x16.png`, `favicon-32x32.png`, and `favicon.ico` — so the favicon, PWA install, iOS Home Screen tile, and in-app header logo all reflect the updated mark
-- `icon.svg` regenerated as an optimized, transparent version of the new icon and reused for the in-app header logo (previously a bespoke inline SVG) so the brand mark is consistent everywhere
+- Refreshed the master `pagex-icon-ios.svg` artwork and regenerated every derived asset from it — `icon-192.png`, `icon-512.png`, `icon-maskable.png`, `apple-touch-icon.png`, `favicon-16x16.png`, `favicon-32x32.png`, and `favicon.ico` — so the favicon, PWA install, iOS Home Screen tile, and in-app header logo all reflect the updated mark
+- The in-app header logo uses the optimized transparent mark (`icon-mark.svg`) so the brand mark is consistent everywhere
 - `manifest.json` — added a `maskable` icon entry
 - Service worker cache key rotated (`pagex-v7`) so returning users pick up the new icons; favicon and touch-icon remain in the precache list
 

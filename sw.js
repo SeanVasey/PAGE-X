@@ -1,12 +1,12 @@
-// PAGE•X Service Worker v1.5
-const CACHE_NAME = 'pagex-v9';
+// PAGE•X Service Worker v1.6
+const CACHE_NAME = 'pagex-v10';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json',
   './sw.js',
-  './icon.svg',
+  './pagex-icon-ios.svg',
   './icon-mark.svg',
   './favicon.ico',
   './favicon-32x32.png',
