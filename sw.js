@@ -1,12 +1,15 @@
 // PAGE•X Service Worker v1.2
-const CACHE_NAME = 'pagex-v5';
+const CACHE_NAME = 'pagex-v6';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json',
   './sw.js',
-  './icon.svg'
+  './icon.svg',
+  './favicon.ico',
+  './favicon-32x32.png',
+  './apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {
