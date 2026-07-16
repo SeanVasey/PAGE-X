@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added (Branding — iOS App Icon)
+
+- New PAGE•X app icon (`pagex-icon-ios.svg`) — an iOS-style squircle with transparent rounded corners — is now the source of truth for the favicon, PWA, and iOS Home Screen icon
+- Generated PNG assets from the master icon: `icon-192.png`, `icon-512.png`, `icon-maskable.png` (safe-zone padded for Android adaptive masks), `apple-touch-icon.png` (180×180, flattened on `#0a0e14` so iOS renders a seamless tile), and `favicon-16x16.png` / `favicon-32x32.png` / `favicon.ico`
+- `<link rel="icon">` PNG + `.ico` fallbacks added alongside the SVG favicon for broad browser support
+
+### Changed (Branding — iOS App Icon)
+
+- `icon.svg` regenerated as an optimized, transparent version of the new icon and reused for the in-app header logo (previously a bespoke inline SVG) so the brand mark is consistent everywhere
+- `manifest.json` — added a `maskable` icon entry
+- Service worker cache key rotated (`pagex-v6`); favicon and touch-icon added to the precache list
+
 ### Added (v1.1 — Pagination & Design)
 
 - **Smart Breaks** — page cuts snap to the nearest whitespace row (per-row ink-density analysis of the source) so text lines are never sliced in half; toggleable, on by default

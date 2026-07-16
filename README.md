@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="icon-512.png" alt="PAGE•X logo — cyan document icon with page extraction arrows" width="128" height="128">
+  <img src="icon-512.png" alt="PAGE•X logo — stacked documents marked with an X on a dark cyan-bordered app tile" width="128" height="128">
 </p>
 
 <h1 align="center">PAGE•X</h1>
@@ -96,10 +96,15 @@ PAGE-X/
 ├── manifest.json             # PWA manifest
 ├── sw.js                     # Service worker for offline support
 ├── vercel.json               # Vercel deployment configuration
-├── icon.svg                  # App icon (SVG)
+├── pagex-icon-ios.svg        # Master app icon (1024×, transparent corners)
+├── icon.svg                  # Optimized app icon (SVG, favicon + in-app logo)
 ├── icon-192.png              # PWA icon 192×192
 ├── icon-512.png              # PWA icon 512×512
-├── apple-touch-icon.png      # iOS home screen icon
+├── icon-maskable.png         # PWA maskable icon 512×512 (safe-zone padded)
+├── apple-touch-icon.png      # iOS home screen icon 180×180
+├── favicon.ico               # Legacy multi-size favicon
+├── favicon-32x32.png         # Favicon 32×32
+├── favicon-16x16.png         # Favicon 16×16
 ├── CLAUDE.md                 # AI assistant conventions
 ├── CHANGELOG.md              # Change log
 ├── CODE_OF_CONDUCT.md        # Contributor code of conduct
