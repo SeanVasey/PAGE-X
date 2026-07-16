@@ -1,5 +1,5 @@
-// PAGE•X Service Worker v1.4
-const CACHE_NAME = 'pagex-v8';
+// PAGE•X Service Worker v1.5
+const CACHE_NAME = 'pagex-v9';
 
 const PRECACHE_URLS = [
   './',
@@ -7,6 +7,7 @@ const PRECACHE_URLS = [
   './manifest.json',
   './sw.js',
   './icon.svg',
+  './icon-mark.svg',
   './favicon.ico',
   './favicon-32x32.png',
   './apple-touch-icon.png'
