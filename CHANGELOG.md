@@ -12,6 +12,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Generated PNG assets from the master icon: `icon-192.png`, `icon-512.png`, `icon-maskable.png` (safe-zone padded for Android adaptive masks), `apple-touch-icon.png` (180×180, flattened on `#0a0e14` so iOS renders a seamless tile), and `favicon-16x16.png` / `favicon-32x32.png` / `favicon.ico`
 - `<link rel="icon">` PNG + `.ico` fallbacks added alongside the SVG favicon for broad browser support
 
+### Fixed (Branding — iOS App Icon)
+
+- The favicon, PWA, iOS Home Screen tile, and in-app logo were rendered from only the embedded raster inside `pagex-icon-ios.svg`, which dropped the master's vector **cyan glow halo and border layers** — the Home Screen icon appeared as a plain dark squircle. All assets are now rasterized from the **full** composite SVG (via headless Chromium at 2×) so the glow and border are present everywhere
+- `apple-touch-icon.png` now seats the glowing tile on a matching gradient bleed inset to ~94%, so the iOS Home Screen squircle mask no longer clips the glow/border (verified against a simulated iOS superellipse mask)
+- Service worker cache key rotated (`pagex-v8`) so returning users pick up the corrected icons
+
 ### Changed (Branding — iOS App Icon)
 
 - Refreshed the master `pagex-icon-ios.svg` artwork and regenerated every derived asset from it — `icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable.png`, `apple-touch-icon.png`, `favicon-16x16.png`, `favicon-32x32.png`, and `favicon.ico` — so the favicon, PWA install, iOS Home Screen tile, and in-app header logo all reflect the updated mark

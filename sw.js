@@ -1,5 +1,5 @@
-// PAGE•X Service Worker v1.3
-const CACHE_NAME = 'pagex-v7';
+// PAGE•X Service Worker v1.4
+const CACHE_NAME = 'pagex-v8';
 
 const PRECACHE_URLS = [
   './',
